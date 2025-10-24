@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Planet - Tu Universo Gamer Neón</title>
+    <meta name="generator" content="VSCode">
+    <meta name="description" content="Tu tienda gamer con estilo retro neón. Consolas, accesorios y más.">
+
+    <!-- Bootstrap CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Fuentes Retro (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- TU HOJA DE ESTILOS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ================ NAVBAR ================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                 <!-- Logo Placeholder -->
+                <img src="https://placehold.co/100x30/00ffff/0a0a2a?text=CP" alt="Console Planet" height="28"
+                    class="align-text-top me-2 img-neon-glow">
+                <span class="fw-semibold">Console Planet</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tablaProductos">Inventario</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pedido">Pedido</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonios">Opiniones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+                <button class="btn btn-outline-warning btn-sm btn-neon-glow" data-bs-toggle="modal" data-bs-target="#modalAviso">
+                    Aviso
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- ================ /NAVBAR ================== -->
+
+    <header class="container text-center my-4">
+        <h1 class="display-4">Console Planet</h1>
+        <p class="lead">Tu Universo Gamer Neón</p>
+    </header>
+
+    <!-- ====================================== -->
+    <!-- SECCIÓN DEL CARRITO (ARRIBA) -->
+    <!-- ====================================== -->
+    <section id="carrito-container" class="container mb-4">
+        <h2><i class="bi bi-cart"></i> Carrito de Compras</h2>
+        <!-- Mensaje de feedback para el carrito -->
+        <div id="mensaje-feedback" class="alert d-none mt-2" role="alert">
+            <!-- El mensaje se insertará aquí vía JS -->
+        </div>
+        <div id="carrito" class="card card-neon"> <!-- Card del carrito con estilo neón -->
+            <div class="card-body">
+                <ul id="lista-carrito" class="list-group list-group-flush">
+                    <!-- Los elementos del carrito se añadirán aquí vía JS -->
+                    <li class="list-group-item text-muted" id="carrito-vacio">El carrito está vacío.</li>
+                </ul>
+            </div>
+        </div>
+        <!-- Botón para eliminar el último item agregado -->
+        <button id="btn-eliminar" class="btn btn-danger mt-3 w-100 disabled btn-neon-glow">
+            <i class="bi bi-trash"></i> Eliminar Último Producto
+        </button>
+    </section>
+    <!-- ====================================== -->
+
+    <!--BANNER PROMOCIONAL -->
+    <section class="container my-3">
+        <div id="banner" class="p-4 rounded bg-dark text-white banner-neon">
+            <h2 class="h4 mb-2">Promo de la semana</h2>
+            <p class="mb-0">Envío gratis en compras mayores a $1,499</p>
+        </div>
+        <button id="btnPromo" class="btn btn-warning btn-sm mt-2 btn-neon-glow">
+            Actualizar promoción
+        </button>
+    </section>
+
+    <!-- Alert con estilo neón -->
+    <div class="container mt-3">
+        <div class="alert alert-info alert-neon" role="alert">
+            ¡Bienvenido a la dimensión neón! (Ejemplo de <strong>alert-info</strong>).
+        </div>
+    </div>
+
+    <main class="container my-4">
+
+        <!-- ============== CARRUSEL ============== -->
+        <div id="heroCarousel" class="carousel slide mb-4" data-bs-ride="carousel"
+            aria-label="Promociones destacadas">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner rounded-3 shadow-sm">
+                <div class="carousel-item active">
+                    <!-- Imagen Carrusel 1 (PS5 Neón - ACTUALIZADO) -->
+                    <img src="https://cdn.mos.cms.futurecdn.net/v9o4HpRzbM8BdhjCynYZZh.jpg" class="d-block w-100"
+                         alt="Consolas de nueva generación" style="height:380px; object-fit:cover;">
+                    <div class="carousel-caption d-none d-md-block text-start caption-neon">
+                        <h5>Modo Neón Activado</h5>
+                        <p>Descubre la potencia con un estilo electrizante.</p>
+                        <a href="#catalogo" class="btn btn-primary btn-sm btn-neon-glow">Ver catálogo</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                     <!-- Imagen Carrusel 2 (Teclado RGB) -->
+                    <img src="https://s.zst.com.br/cms-assets/2021/12/teclado-mec-nico-rgb-abertura_easy-resize.com.webp" class="d-block w-100"
+                         alt="Teclado mecánico RGB" style="height:380px; object-fit:cover;">
+                    <div class="carousel-caption d-none d-md-block caption-neon">
+                        <h5>Ilumina tu Setup</h5>
+                        <p>Controles, audífonos y teclados con iluminación RGB.</p>
+                        <a href="#tablaProductos" class="btn btn-light btn-sm">Inventario</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                     <!-- Imagen Carrusel 3 (Ofertas Cyber - ACTUALIZADO) -->
+                    <img src="https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2023/02/mando-xbox-stellar-shift-2949562.jpg?tf=3840x" class="d-block w-100"
+                         alt="Ofertas especiales" style="height:380px; object-fit:cover;">
+                    <div class="carousel-caption d-none d-md-block text-end caption-neon">
+                        <h5>Descuentos Radiactivos</h5>
+                        <p>Ahorra en tu primer pedido con códigos neón.</p>
+                        <button class="btn btn-warning btn-sm btn-neon-glow" data-bs-toggle="modal" data-bs-target="#modalCupon">
+                            Obtener cupón
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"
+                aria-label="Anterior">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"
+                aria-label="Siguiente">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+        <!-- ============ /CARRUSEL ============ -->
+
+        <div class="row g-4">
+            <!-- ===Columna izquierda (CATÁLOGO) === -->
+            <div class="col-12 col-lg-8" id="catalogo">
+
+                <!-- ===Card 1: PlayStation 5 === -->
+                <div class="card shadow-sm mb-4 card-neon">
+                    <div class="row g-0">
+                        <div class="col-md-5 d-flex align-items-center justify-content-center p-3">
+                            <!-- Imagen PS5 -->
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.pDOh4k-CW4lJYZou-wi_OgAAAA?pid=Api&P=0&h=180"
+                                class="img-fluid" alt="Consola PlayStation 5" style="max-height: 250px;">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body d-flex flex-column">
+                                <h2 class="card-tittle h4 mb-2">PlayStation 5</h2>
+                                <p class="card-text mb-1 flex-grow-1">La nueva generación con tiempos de carga ultra rápidos.</p>
+                                <p class="card-text fs-5 fw-semibold text-success">$12,499.00</p>
+                                <!-- BOTÓN MODIFICADO PARA CARRITO -->
+                                <button class="btn btn-primary btn-sm mt-2 btn-agregar btn-neon-glow" data-nombre="PlayStation 5" data-precio="12499">
+                                    <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===Card 2: Xbox Series X === -->
+                <div class="card shadow-sm mb-4 card-neon">
+                    <div class="row g-0">
+                        <div class="col-md-5 d-flex align-items-center justify-content-center p-3">
+                            <!-- Imagen Xbox -->
+                            <img src="https://pics.craiyon.com/2024-09-16/DigSXWBNSY6DysPYrsDD6w.webp" class="img-fluid"
+                                alt="Consola Xbox Series X" style="max-height: 250px;"><br>
+                        </div>
+                        <div class="col-md-7">
+                             <div class="card-body d-flex flex-column">
+                                <h2 class="card-tittle h4 mb-2">Xbox Series X</h2>
+                                <p class="card-text mb-1 flex-grow-1">La Xbox más rápida y potente de la historia.</p>
+                                <p class="card-text fs-5 fw-semibold text-success">$11,999.00</p>
+                                <!-- BOTÓN MODIFICADO PARA CARRITO -->
+                                <button class="btn btn-primary btn-sm mt-2 btn-agregar btn-neon-glow" data-nombre="Xbox Series X" data-precio="11999">
+                                    <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===Card 3: Nintendo Switch OLED === -->
+                <div class="card shadow-sm mb-4 card-neon">
+                    <div class="row g-0">
+                        <div class="col-md-5 d-flex align-items-center justify-content-center p-3">
+                            <!-- Imagen Switch -->
+                            <img src="https://cdn.computerhoy.com/sites/navi.axelspringer.es/public/media/image/2021/10/analisis-nintendo-switch-oled-2508427.jpg?tf=3840x" class="img-fluid"
+                                alt="Consola Nintendo Switch OLED" style="max-height: 250px;"><br>
+                        </div>
+                        <div class="col-md-7">
+                             <div class="card-body d-flex flex-column">
+                                <h2 class="card-tittle h4 mb-2">Nintendo Switch OLED</h2>
+                                <p class="card-text mb-1 flex-grow-1">Juega en casa o en modo portátil con colores más intensos.</p>
+                                <p class="card-text fs-5 fw-semibold text-success">$7,499.00</p>
+                                <!-- BOTÓN MODIFICADO PARA CARRITO -->
+                                <button class="btn btn-primary btn-sm mt-2 btn-agregar btn-neon-glow" data-nombre="Nintendo Switch OLED" data-precio="7499">
+                                     <i class="bi bi-cart-plus"></i> Agregar al Carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!--cierra col-12 col-lg-8-->
+
+            <!-- ===Columna derecha (ASIDE) === -->
+            <aside class="col-12 col-lg-4">
+                <div class="card mb-3 card-neon">
+                    <div class="card-header fw-bold">Componentes Neón</div>
+                    <div class="card-body d-flex flex-wrap gap-2">
+                        <button class="btn btn-primary btn-sm btn-neon-glow">Azul</button>
+                        <button class="btn btn-secondary btn-sm">Gris</button>
+                        <button class="btn btn-success btn-sm btn-neon-glow">Verde</button>
+                        <button class="btn btn-info btn-sm btn-neon-glow">Rosa</button>
+                        <button class="btn btn-warning btn-sm btn-neon-glow">Lima</button>
+                    </div>
+                </div>
+                <div class="card card-neon">
+                    <div class="card-header fw-bold">Próximamente</div>
+                     <!-- Imagen Cyberpunk -->
+                    <img src="https://assets-prd.ignimgs.com/2020/07/16/cyberpunk-2077-button-fin-1594877291453.jpg" class="card-img-top"
+                        alt="Cyberpunk 2077" style="object-fit: cover; height: 150px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Nuevos Lanzamientos</h5>
+                        <p class="card-text">Entérate de los juegos más esperados en Console Planet.</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm btn-neon-glow">Leer más</a>
+                    </div>
+                    <div class="card-footer text-light">
+                        Actualizado hoy
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TABLA DE INVENTARIO -->
+        <!-- ========================================== -->
+        <section id="tablaProductos" class="my-5">
+            <h3 class="mt-5">Tabla de productos en bodega:</h3>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle table-dark table-neon">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PlayStation 5</td>
+                            <td>$12,499.00</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>Xbox Series X</td>
+                            <td>$11,999.00</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>Nintendo Switch OLED</td>
+                            <td>$7,499.00</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>Control DualSense</td>
+                            <td>$1,599.00</td>
+                            <td>25</td>
+                        </tr>
+                        <tr>
+                            <td>Xbox Elite Controller</td>
+                            <td>$3,499.00</td>
+                            <td>12</td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="fw-bold">
+                        <tr>
+                            <td colspan="2" class="text-end">Total de unidades</td>
+                            <td>70</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN COLAPSABLE -->
+        <!-- ========================================== -->
+        <section class="my-5">
+            <h3 class="h5 mb-3">Más información</h3>
+            <p>
+                <button class="btn btn-outline-info btn-neon-glow" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#infoExtra" aria-expanded="false" aria-controls="infoExtra">
+                    Mostrar más detalles de la tienda
+                </button>
+            </p>
+            <div class="collapse" id="infoExtra">
+                <div class="card card-body card-neon">
+                    Información adicional sobre políticas de envío, garantías, etc. <strong>Colapsable Neón</strong>.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ACORDEÓN -->
+        <!-- ========================================== -->
+        <section class="my-5">
+            <h3 class="h5 mb-3">Preguntas frecuentes</h3>
+            <div class="accordion accordion-neon" id="miAcordeon">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="encabezadoUno">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#panelUno" aria-expanded="true" aria-controls="panelUno">
+                            ¿Cuánto tarda el envío?
+                        </button>
+                    </h2>
+                    <div id="panelUno" class="accordion-collapse collapse show" aria-labelledby="encabezadoUno"
+                        data-bs-parent="#miAcordeon">
+                        <div class="accordion-body">
+                            Los envíos tardan entre 2 y 5 días hábiles, dependiendo de tu ubicación.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="encabezadoDos">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#panelDos" aria-expanded="false" aria-controls="panelDos">
+                            Si no me gusta, ¿puedo devolver el producto?
+                        </button>
+                    </h2>
+                    <div id="panelDos" class="accordion-collapse collapse" aria-labelledby="encabezadoDos"
+                        data-bs-parent="#miAcordeon">
+                        <div class="accordion-body">
+                            Sí, tienes 7 días para devolver el producto en su empaque original y obtener un reembolso completo.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="encabezadoTres">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#panelTres" aria-expanded="false" aria-controls="panelTres">
+                            ¿Cuáles son los métodos de pago aceptados?
+                        </button>
+                    </h2>
+                    <div id="panelTres" class="accordion-collapse collapse" aria-labelledby="encabezadoTres"
+                        data-bs-parent="#miAcordeon">
+                        <div class="accordion-body">
+                            Aceptamos tarjetas de crédito, débito y PayPal.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- FORMULARIO DE PEDIDO (Este sí se usa) -->
+        <!-- ========================================== -->
+        <section id="pedido" class="my-5">
+            <h3 class="h5 mb-3">Hacer pedido</h3>
+            <ul class="nav nav-pills nav-pills-neon mb-3" id="pillsPedido" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-producto-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-producto" type="button" role="tab" aria-controls="pills-producto"
+                        aria-selected="true">
+                        1) Producto
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-personaliza-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-personaliza" type="button" role="tab"
+                        aria-controls="pills-personaliza" aria-selected="false">
+                        2) Extras
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-notas-tab" data-bs-toggle="pill" data-bs-target="#pills-notas"
+                        type="button" role="tab" aria-controls="pills-notas" aria-selected="false">
+                        3) Envío/Notas
+                    </button>
+                </li>
+            </ul>
+            <form id="formPedido" class="form-neon">
+                <div class="tab-content" id="pillsPedidoContent">
+                    <div class="tab-pane fade show active" id="pills-producto" role="tabpanel"
+                        aria-labelledby="pills-producto-tab" tabindex="0">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="selModelo" class="form-label">Consola</label>
+                                <select id="selModelo" class="form-select" required>
+                                    <option value="" selected disabled>Elige una consola</option>
+                                    <option value="PlayStation 5" data-precio="12499">PlayStation 5</option>
+                                    <option value="Xbox Series X" data-precio="11999">Xbox Series X</option>
+                                    <option value="Nintendo Switch OLED" data-precio="7499">Nintendo Switch OLED</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="selTalla" class="form-label">Versión (Talla)</label>
+                                <select id="selTalla" class="form-select" required>
+                                    <option value="" selected disabled>Elige</option>
+                                    <option value="Standard">Standard</option>
+                                    <option value="Digital">Digital</option>
+                                    <option value="Bundle">Bundle</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="selColor" class="form-label">Color</label>
+                                <select id="selColor" class="form-select" required>
+                                    <option value="" selected disabled>Elige</option>
+                                    <option>Blanco</option>
+                                    <option>Negro</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="inpCantidad" class="form-label">Cantidad</label>
+                                <input id="inpCantidad" type="number" min="1" value="1" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="nombreCliente" class="form-label">Tu nombre</label>
+                                <input type="text" id="nombreCliente" class="form-control"
+                                    placeholder="Escribe tu nombre" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-personaliza" role="tabpanel"
+                        aria-labelledby="pills-personaliza-tab" tabindex="0">
+                        <p class="mb-2">Opciones adicionales (Extras):</p>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <div class="form-check form-switch form-check-neon">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="chkNombreNumero"
+                                        data-precio="899">
+                                    <label class="form-check-label" for="chkNombreNumero">Garantía Extendida (+ $899)</label>
+                                </div>
+                                <div class="row g-2 mt-2">
+                                    <div class="col-6">
+                                        <label for="inpNombre" class="form-label-sm">Nombre (Garantía)</label>
+                                        <input type="text" class="form-control form-control-sm" id="inpNombre"
+                                            placeholder="Tu nombre">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="inpNumero" class="form-label-sm">Folio (Garantía)</label>
+                                        <input type="text" class="form-control form-control-sm" id="inpNumero"
+                                            placeholder="Tu N° de folio">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-check form-switch form-check-neon">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="chkParcheLiga"
+                                        data-precio="1299">
+                                    <label class="form-check-label" for="chkParcheLiga">Seguro contra daños (+ $1,299)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-notas" role="tabpanel" aria-labelledby="pills-notas-tab"
+                        tabindex="0">
+                        <div class="col-md-6 mb-3">
+                            <label for="selEnvio" class="form-label">Método de Envío</label>
+                            <select id="selEnvio" class="form-select" required>
+                                <option value="" selected disabled>Elige un método</option>
+                                <option value="Estándar" data-precio="149">Estándar (3-5 días) - $149.00</option>
+                                <option value="Express" data-precio="299">Express (1-2 días) - $299.00</option>
+                                <option value="Recoger en tienda" data-precio="0">Recoger en Tienda - Gratis</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                             <!-- Corregido el ID que busca el JS: era txtNotas, ahora txtInstrucciones -->
+                            <label for="txtInstrucciones" class="form-label">Notas o instrucciones</label>
+                            <textarea id="txtInstrucciones" class="form-control" rows="3"
+                                placeholder="Dirección, detalles de envío..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-neon-glow" data-bs-toggle="modal"
+                            data-bs-target="#modalAviso">
+                            Generar Resumen de Pedido
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- RESUMEN DE PEDIDO (Este sí se usa) -->
+        <!-- ========================================== -->
+        <section id="resumenPedido" class="my-5">
+            <h3 class="h5 mb-3">Resumen de tu Pedido</h3>
+            <div class="card shadow-sm card-neon">
+                <div class="card-header bg-dark text-white">
+                    Pedido de: <span id="outNombre" class="fw-bold">—</span>
+                </div>
+                <div class="card-body">
+                    <ul id="outLista" class="list-unstyled">
+                        <li class="text-muted">Aún no has generado tu pedido.</li>
+                    </ul>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                    <strong class="h4 mb-0">Total: <span id="outTotal"
+                            class="text-success">$0.00</span></strong>
+                    <button id="btnConfirmar" class="btn btn-primary btn-neon-glow" disabled>Confirmar Pedido</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN DE TESTIMONIOS -->
+        <!-- ========================================== -->
+        <section id="testimonios" class="my-5">
+            <h3 class="h5 mb-3">Opiniones de la comunidad</h3>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card card-neon">
+                        <div class="card-body">
+                            <p>"¡Increíble servicio! Mi PS5 llegó en 2 días."</p>
+                            <footer class="blockquote-footer">Juan Pérez</footer>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-primary shadow-sm testimonio-vip card-neon">
+                        <div class="card-body">
+                            <p>"La mejor tienda neón. ¡El color azul eléctrico es genial!"</p>
+                            <footer class="blockquote-footer">Ana García (VIP)</footer>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+    <!--=========== /Contenido principal -MAIN- =============-->
+
+    <!--FORMULARIO DE CONTACTO-->
+    <section id="contacto" class="container my-5">
+        <h3 class="h5 mb-3">Contacto</h3>
+        <form id="formContacto" class="row g-3 form-neon" aria-label="Formulario de contacto">
+            <div class="col-md-6">
+                <label for="cNombre" class="form-label"> Nombre </label>
+                <input type="text" id="cNombre" name="nombre" class="form-control" placeholder="Tu nombre">
+            </div>
+            <div class="col-md-6">
+                <label for="cEmail" class="form-label"> Email</label>
+                <input type="email" id="cEmail" class="form-control" placeholder="tucorreo@ejemplo.com">
+            </div>
+            <div class="col-12">
+                <label for="cMsg" class="form-label"> Mensaje</label>
+                <textarea id="cMsg" class="form-control" rows="3"
+                    placeholder="¿En qué te podemos ayudar?"></textarea>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-neon-glow">Enviar Mensaje</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Footer oscuro -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-2">&copy; 2025 Console Planet. Todos los derechos reservados.</p>
+            <div>
+                <a href="#" class="text-white me-3 fs-4"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-white me-3 fs-4"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="text-white me-3 fs-4"><i class="bi bi-instagram"></i></a>
+                 <!-- Cambia TU_NUMERO por tu número real de WhatsApp -->
+                <a href="https://wa.me/TU_NUMERO" target="_blank" class="text-white fs-4"><i
+                        class="bi bi-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================ MODALES ================ -->
+    <div class="modal fade" id="modalAviso" tabindex="-1" aria-labelledby="modalAvisoLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content modal-neon">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalAvisoLabel">Confirmación Neón</h1>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    ¡Gracias por tu pedido, <strong id="confirmNombre" class="text-primary">gamer</strong>!
+                    <p>(Esto es solo una demo, no se ha procesado ningún pago).</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCupon" tabindex="-1" aria-labelledby="modalCuponLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-neon text-center">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalCuponLabel">Cupón Neón Activado!</h1>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Usa el código <strong class="text-warning">NEON10</strong> para 10% OFF!</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-warning btn-neon-glow" data-bs-dismiss="modal">Copiar Código</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast (para validación y avisos) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toastAviso" class="toast toast-neon" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto text-danger">Error de Validación</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+            </div>
+            <div class="toast-body" id="toastBody">
+                <!-- El JS pondrá el mensaje de error aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <!-- Cambia TU_NUMERO por tu número real de WhatsApp -->
+    <a href="https://wa.me/TU_NUMERO" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!--Bootstrap JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous">
+    </script>
+
+    <!--Enlace JS-->
+    <script src="app.js"></script>
+
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,322 @@
+/*
+ * HOJA DE ESTILOS PERSONALIZADA - NEON RETRO GAMER
+ */
+
+/* 1. Definimos tu paleta HSL y sobrescribimos Bootstrap */
+:root {
+    /* Tu paleta NEON HSL */
+    --color-neon-primary: hsl(195, 100%, 50%); /* Azul Eléctrico */
+    --color-neon-info: hsl(320, 100%, 55%);    /* Rosa Fucsia */
+    --color-neon-warning: hsl(75, 100%, 50%);  /* Amarillo Lima */
+    --color-neon-success: hsl(130, 100%, 50%); /* Verde Neón */
+
+    /* Colores base para texto (oscuro para contraste, claro para títulos) */
+    --color-texto-principal: hsl(0, 0%, 90%); /* Gris claro para el texto general */
+    --color-texto-secundario: hsl(0, 0%, 70%); /* Gris más oscuro */
+
+    /* 2. Sobrescribir variables de Bootstrap 5 */
+    /* ========================================= */
+
+    /* Colores principales de Bootstrap con paleta Neón */
+    --bs-primary: var(--color-neon-primary);
+    --bs-warning: var(--color-neon-warning);
+    --bs-info: var(--color-neon-info);
+    --bs-success: var(--color-neon-success);
+    --bs-danger: hsl(0, 80%, 60%); /* Rojo vibrante para errores */
+
+    /* Colores de fondo y texto */
+    /* ================================================================= */
+    /* AQUÍ ESTÁ EL CAMBIO PRINCIPAL: FONDO MORADO OSCURO */
+    /* ================================================================= */
+    --bs-body-bg: hsl(270, 30%, 10%); /* Morado muy oscuro, casi negro */
+    --bs-body-color: var(--color-texto-principal);
+    --bs-secondary-color: var(--color-texto-secundario);
+
+    /* Definir el color oscuro para el footer y navbar (se mantiene oscuro) */
+    --bs-dark: hsl(270, 20%, 8%); /* Un morado aún más oscuro para navbar/footer */
+    --bs-dark-rgb: 20, 15, 25; /* Aproximado para los derivados de rgb */
+
+    /* Ajustar fondos de componentes (cards, modales, etc.) */
+    --bs-body-tertiary-bg: hsl(270, 20%, 15%); /* Fondo ligeramente más claro para componentes */
+    --bs-light: hsl(270, 15%, 20%); /* Un gris morado claro */
+    --bs-light-rgb: 50, 45, 60;
+
+    /* Ajustar bordes */
+    --bs-border-radius: 0.25rem; /* Bordes menos redondeados para un look más retro/futurista */
+    --bs-border-color: hsla(270, 20%, 30%, 0.5); /* Borde sutil */
+
+    /* Ajustar links */
+    --bs-link-color: var(--color-neon-primary);
+    --bs-link-hover-color: hsl(195, 100%, 60%); /* Azul Neón más claro al pasar el mouse */
+}
+
+/* 3. Estilos personalizados */
+/* ========================================= */
+
+/* Aplicar fuentes (MANTENEMOS TUS FUENTES ORIGINALES) */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--color-texto-principal); /* Asegura que el texto general sea visible */
+    transition: background-color 0.8s ease-in-out; /* Transición suave para el body hover */
+}
+
+/* ========================================== */
+/* NUEVO: EFECTO HOVER GLOBAL PARA EL BODY */
+/* ========================================== */
+body:hover {
+    background-color: hsl(270, 35%, 15%); /* Morado ligeramente más claro al hacer hover en el body */
+}
+
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand span {
+    font-family: 'Press Start 2P', cursive;
+    letter-spacing: -1px;
+    color: var(--color-neon-primary); /* Títulos en azul neón por defecto */
+    text-shadow: 2px 2px 4px hsla(195, 100%, 50%, 0.5); /* Sombra neón sutil */
+}
+
+/* Ajuste específico para el Header principal */
+header h1 {
+    color: var(--color-neon-primary);
+    /* Efecto de sombra 2D retro con colores neón */
+    text-shadow: 4px 4px 0 var(--color-neon-info); /* Sombra rosa fucsia */
+}
+header .lead {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+}
+
+/* Ajuste para el banner promocional */
+#banner {
+    border: 4px solid var(--color-neon-warning); /* Borde amarillo lima */
+    background-color: var(--bs-dark) !important; /* Asegurar fondo oscuro */
+    color: var(--color-texto-principal) !important;
+}
+/* Efecto de brillo neón para elementos clave */
+.btn-neon-glow, .img-neon-glow, .banner-neon, .alert-neon, .card-neon, .form-neon, .modal-neon, .toast-neon {
+    box-shadow: 0 0 8px var(--color-neon-primary), 0 0 12px var(--color-neon-primary);
+    transition: all 0.3s ease-in-out;
+}
+.btn-neon-glow:hover, .img-neon-glow:hover {
+    box-shadow: 0 0 12px var(--color-neon-primary), 0 0 20px var(--color-neon-info);
+    transform: scale(1.02);
+}
+
+/* Carousel Caption con fondo semitransparente oscuro */
+.carousel-caption.caption-neon {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+
+/* Ajuste para las alertas de información (color Nintendo -> Neón Rosa Fucsia) */
+.alert-info {
+    --bs-alert-bg: hsla(320, 100%, 55%, 0.1);
+    --bs-alert-border-color: hsla(320, 100%, 55%, 0.3);
+    --bs-alert-color: var(--color-neon-info);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    box-shadow: 0 0 6px var(--color-neon-info); /* Brillo para el alert */
+}
+
+/* Ajuste para las pestañas del formulario */
+.nav-pills-neon .nav-link {
+    color: var(--color-neon-primary);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+.nav-pills-neon .nav-link.active {
+    background-color: var(--color-neon-primary);
+    color: hsl(270, 30%, 10%); /* Texto oscuro en el botón activo */
+    box-shadow: 3px 3px 0 var(--color-neon-warning); /* Sombra amarillo lima */
+    border-color: var(--color-neon-primary);
+}
+.nav-pills-neon .nav-link:hover:not(.active) {
+    border-color: var(--color-neon-info);
+    color: var(--color-neon-info);
+}
+
+/* Estilo para las cards */
+.card-neon {
+    background-color: var(--bs-body-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.2);
+}
+.card-neon:hover {
+    border-color: var(--color-neon-primary);
+    box-shadow: 0 0 10px hsla(195, 100%, 50%, 0.7), 0 0 15px hsla(320, 100%, 55%, 0.5); /* Múltiples brillos */
+    transform: translateY(-3px); /* Pequeño levantamiento */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Ajuste para los acordeones */
+.accordion-neon .accordion-button {
+    background-color: var(--bs-dark); /* Fondo oscuro para el encabezado del acordeón */
+    color: var(--color-neon-primary);
+    font-family: 'Press Start 2P', cursive;
+    border-bottom: 1px solid var(--bs-border-color);
+    box-shadow: none;
+}
+.accordion-neon .accordion-button:not(.collapsed) {
+    background-color: hsla(195, 100%, 50%, 0.1); /* Fondo azul neón claro al estar abierto */
+    color: var(--color-neon-primary);
+    box-shadow: inset 0 -1px 0 var(--bs-border-color), 0 0 5px hsla(195, 100%, 50%, 0.5);
+}
+.accordion-neon .accordion-body {
+    background-color: var(--bs-body-tertiary-bg); /* Fondo de contenido del acordeón */
+    color: var(--color-texto-principal);
+    border-top: 1px dashed var(--bs-border-color);
+}
+.accordion-item {
+    border: 1px solid var(--bs-border-color);
+    margin-bottom: 0.5rem;
+    border-radius: var(--bs-border-radius);
+    overflow: hidden; /* Para que el radio se aplique bien */
+}
+.accordion-button::after {
+    filter: invert(1); /* Icono de flecha en blanco para mejor contraste */
+}
+
+
+/* Tablas Neón */
+.table-neon {
+    --bs-table-bg: hsl(270, 25%, 12%); /* Fondo más oscuro para la tabla */
+    --bs-table-striped-bg: hsl(270, 25%, 15%); /* Rayas sutiles */
+    --bs-table-hover-bg: hsl(270, 25%, 20%); /* Hover más visible */
+    color: var(--color-texto-principal);
+    border: 1px solid var(--color-neon-primary);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.4); /* Brillo azul para la tabla */
+}
+.table-neon thead {
+    background-color: var(--color-neon-primary);
+    color: hsl(270, 30%, 10%); /* Texto oscuro sobre fondo neón */
+}
+.table-neon tfoot {
+    background-color: var(--bs-dark);
+    color: var(--color-neon-warning); /* Total en amarillo lima */
+    border-top: 2px solid var(--color-neon-warning);
+}
+
+/* Formulario Neón */
+.form-neon {
+    padding: 1.5rem;
+    background-color: var(--bs-body-tertiary-bg);
+    border: 1px solid var(--color-neon-info);
+    border-radius: var(--bs-border-radius);
+    box-shadow: 0 0 10px hsla(320, 100%, 55%, 0.5); /* Brillo rosa para el formulario */
+}
+.form-neon .form-label {
+    color: var(--color-texto-principal);
+}
+.form-neon .form-control,
+.form-neon .form-select,
+.form-neon .form-control-sm {
+    background-color: hsl(270, 15%, 25%);
+    border-color: hsla(270, 20%, 40%, 0.7);
+    color: var(--color-texto-principal);
+}
+.form-neon .form-control:focus,
+.form-neon .form-select:focus {
+    border-color: var(--color-neon-primary);
+    box-shadow: 0 0 0 0.25rem hsla(195, 100%, 50%, 0.25);
+    background-color: hsl(270, 15%, 28%); /* Ligeramente más claro al enfocar */
+    color: var(--color-texto-principal);
+}
+.form-check-neon .form-check-input:checked {
+    background-color: var(--color-neon-success);
+    border-color: var(--color-neon-success);
+}
+.form-check-neon .form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem hsla(130, 100%, 50%, 0.25);
+}
+
+
+/* Modal Neón */
+.modal-neon .modal-content {
+    background-color: var(--bs-dark); /* Fondo del modal muy oscuro */
+    color: var(--color-texto-principal);
+    border: 1px solid var(--color-neon-primary);
+    box-shadow: 0 0 15px var(--color-neon-primary), 0 0 25px hsla(195, 100%, 50%, 0.4);
+}
+.modal-neon .modal-header {
+    background-color: var(--bs-dark);
+    border-bottom-color: var(--color-neon-info); /* Borde rosa neón */
+    color: var(--color-neon-warning); /* Título amarillo neón */
+}
+.modal-neon .btn-close-white {
+    filter: invert(1); /* Icono de cierre blanco */
+}
+.modal-neon .modal-footer {
+    border-top-color: var(--bs-border-color);
+}
+
+
+/* Toast Neón */
+.toast-neon {
+    background-color: var(--bs-dark);
+    color: var(--color-texto-principal);
+    border: 1px solid var(--bs-danger); /* El error sigue siendo rojo */
+    box-shadow: 0 0 10px var(--bs-danger);
+}
+.toast-neon .toast-header {
+    background-color: var(--bs-dark);
+    color: var(--bs-danger);
+    border-bottom-color: var(--bs-danger);
+}
+.toast-neon .btn-close-white {
+    filter: invert(1);
+}
+
+
+/* ========================================== */
+/* AÑADIDO: Estilos de tu CSS para WhatsApp */
+/* ========================================== */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366; /* Verde WhatsApp original */
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.25);
+    z-index: 1055;
+    text-decoration: none;
+    transition: transform .2s ease, background-color .2s ease, opacity .2s ease;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+}
+
+.whatsapp-float.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+    background-color: #20b954;
+    transform: scale(1.08);
+    outline: none;
+}
+
+@media (max-width: 575.98px) {
+    footer { padding-bottom: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float { transition: none; }
+}
